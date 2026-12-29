@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHADOW ESCAPE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="960" height="640"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="bar"><span>HEALTH</span><div class="track"><div id="hpFill"></div></div></div>
+      <div class="bar"><span>LIGHT</span><div class="track"><div id="batFill"></div></div><span id="flashState">ON</span></div>
+      <div id="msg"></div>
+      <div id="inv" class="hidden">
+        <h3>Inventory (I)</h3>
+        <ul id="invList"></ul>
+      </div>
+      <div id="help">WASD/Arrows move · E interact · F flashlight · R use battery · I inventory · Esc pause</div>
+    </div>
+
+    <div id="menu" class="screen">
+      <h1>SHADOW ESCAPE</h1>
+      <p class="sub">Level 1: Abandoned Mansion</p>
+      <button id="btnStart">Start Game</button>
+      <button id="btnContinue">Continue Game</button>
+      <button id="btnSettings">Settings</button>
+    </div>
+
+    <div id="settings" class="screen hidden">
+      <h2>Settings</h2>
+      <label><input type="checkbox" id="setSound"> Sound</label>
+      <label>Volume <input type="range" id="setVol" min="0" max="1" step="0.05"></label>
+      <button id="btnSetBack">Back</button>
+    </div>
+
+    <div id="pause" class="screen hidden">
+      <h2>Paused</h2>
+      <button id="btnResume">Resume</button>
+      <button id="btnSave">Save Progress</button>
+      <button id="btnPauseSettings">Settings</button>
+      <button id="btnQuit">Main Menu</button>
+      <p id="pauseMsg"></p>
+    </div>
+
+    <div id="gameover" class="screen hidden">
+      <h2 class="red">YOU WERE CAUGHT</h2>
+      <button id="btnRetry">Try Again</button>
+      <button id="btnGoMenu">Main Menu</button>
+    </div>
+
+    <div id="victory" class="screen hidden">
+      <h2>YOU ESCAPED</h2>
+      <p>The shadow lets go... for now.</p>
+      <button id="btnAgain">Play Again</button>
+      <button id="btnVictoryMenu">Main Menu</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
